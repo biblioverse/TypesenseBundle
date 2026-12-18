@@ -2,6 +2,7 @@
 
 namespace Biblioverse\TypesenseBundle;
 
+use Biblioverse\TypesenseBundle\Client\ClientSingletonFactory;
 use Biblioverse\TypesenseBundle\Mapper\DataGeneratorInterface;
 use Biblioverse\TypesenseBundle\Mapper\Entity\EntityMapperGenerator;
 use Biblioverse\TypesenseBundle\Mapper\Entity\EntityTransformerInterface;
@@ -9,8 +10,10 @@ use Biblioverse\TypesenseBundle\Mapper\MappingGeneratorInterface;
 use Biblioverse\TypesenseBundle\Mapper\StandaloneCollectionManagerInterface;
 use Biblioverse\TypesenseBundle\Search\SearchCollectionInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\DependencyInjection\Reference;
+use Symfony\Component\HttpClient\Psr18Client;
 
 /**
  * @phpstan-import-type MappingConfiguration from EntityMapperGenerator
@@ -22,7 +25,7 @@ class BiblioverseTypesenseBundle extends AbstractBiblioverseTypesenseBundle
     public const ENTITY_TRANSFORMER_TAG_NAME = 'biblioverse_typesense.entity_transformer';
 
     /**
-     * @param array{auto_update: bool, typesense: array{uri: string, key: string, connection_timeout_seconds: int}, collections: array<string, array{entity: string, name?: string}>} $config
+     * @param array{auto_update: bool, typesense: array{uri: string, key: string, connection_timeout_seconds: int, http_client: string|null}, collections: array<string, array{entity: string, name?: string}>} $config
      */
     public function loadExtension(array $config, ContainerConfigurator $containerConfigurator, ContainerBuilder $containerBuilder): void
     {
@@ -37,9 +40,20 @@ class BiblioverseTypesenseBundle extends AbstractBiblioverseTypesenseBundle
 
         $containerConfigurator->import(__DIR__.'/Resources/config/services.yaml');
 
+        if (null !== $config['typesense']['http_client']) {
+            $this->useHttpClient($config['typesense']['http_client'], $containerBuilder);
+        }
+
         $containerConfigurator->parameters()->set('biblioverse_typesense.config.auto_update', $config['auto_update']);
 
         $this->loadCollection($config['collections'], $containerConfigurator);
+    }
+
+    private function useHttpClient(string $httpClientId, ContainerBuilder $containerBuilder): void
+    {
+        $containerBuilder->setDefinition('biblioverse_typesense.psr18_client', new Definition(Psr18Client::class, [new Reference($httpClientId)]));
+        $containerBuilder->getDefinition(ClientSingletonFactory::class)
+            ->setArgument('$httpClient', new Reference('biblioverse_typesense.psr18_client'));
     }
 
     /**

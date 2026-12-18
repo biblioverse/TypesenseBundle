@@ -49,3 +49,23 @@ when@test:
 This is the minimum configuration needed to use the bundle.
 
 By setting `auto_update` to `false` on `test` environment, you make sure that typesense will not update your typesense document when you flush an entity.
+
+# HTTP client and profiler
+
+By default, the bundle uses the autowired PSR-18 client (`Psr\Http\Client\ClientInterface`). In debug mode, its Typesense requests appear in the "HTTP Client" panel of the Symfony profiler, mixed with the other HTTP calls of your application.
+
+To use a dedicated client, set `http_client` to the service id of a Symfony HTTP client. With a scoped client, the profiler lists the Typesense requests under its name, and you can tune its options (timeouts, proxy, ...):
+
+```yaml
+framework:
+  http_client:
+    scoped_clients:
+      typesense.client:
+        base_uri: '%env(TYPESENSE_URL)%'
+
+biblioverse_typesense:
+  typesense:
+    uri: '%env(TYPESENSE_URL)%'
+    key: '%env(TYPESENSE_KEY)%'
+    http_client: typesense.client
+```

@@ -1,0 +1,22 @@
+parameters:
+  env(TYPESENSE_URL): 'http://typesense:8108'
+  env(TYPESENSE_KEY): 'mykey'
+framework:
+  http_client:
+    scoped_clients:
+      typesense.client:
+        base_uri: '%env(TYPESENSE_URL)%'
+biblioverse_typesense:
+  typesense:
+    uri: '%env(TYPESENSE_URL)%'
+    key: '%env(TYPESENSE_KEY)%'
+    http_client: typesense.client
+  collections:
+    books:
+      entity: 'Biblioverse\TypesenseBundle\Tests\Entity\Product'
+      name: 'products'
+services:
+  Biblioverse\TypesenseBundle\Tests\Mapper\ProductMapper:
+    autowire: true
+    public: true
+    tags: [ 'biblioverse_typesense.mapper' ]
