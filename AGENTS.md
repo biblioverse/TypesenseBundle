@@ -51,3 +51,15 @@ just tests
 ```
 
 Older rector versions may suggest changes the latest one does not (e.g. `#[\Override]`); apply them so both dry-runs pass.
+
+## Releasing
+
+Releases are prepared locally so the tagged commit contains its own changelog:
+
+1. Be on an up-to-date `main` with a green CI.
+2. Pick the version: while in 0.x, a release containing a `BREAKING CHANGE` bumps the minor version (`v0.1.0` → `v0.2.0`), otherwise the patch version.
+3. Tag the current commit: `git tag -s vX.Y.Z -m vX.Y.Z` (do not push yet).
+4. Generate the changelog: `go run github.com/git-chglog/git-chglog/cmd/git-chglog@latest > CHANGELOG.md`.
+5. Commit it with a type excluded from the changelog: `git commit -m "chore: Release vX.Y.Z" CHANGELOG.md`.
+6. Move the tag onto that commit: `git tag -f -s vX.Y.Z -m vX.Y.Z`.
+7. Push `main` and the tag: `git push origin main vX.Y.Z`. The changelog workflow regenerates the same file on the tag and has nothing to commit.
