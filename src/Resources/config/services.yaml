@@ -73,6 +73,8 @@ services:
 
   Biblioverse\TypesenseBundle\Search\Hydrate\HydrateSearchResult:
     autowire: true
+    arguments:
+      $entityMapping: '%biblioverse_typesense.config.entity_mapping%'
 
   Biblioverse\TypesenseBundle\Search\Hydrate\HydrateSearchResultInterface: '@Biblioverse\TypesenseBundle\Search\Hydrate\HydrateSearchResult'
 

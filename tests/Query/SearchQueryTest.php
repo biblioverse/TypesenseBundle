@@ -41,4 +41,14 @@ class SearchQueryTest extends TestCase
         $this->assertArrayNotHasKey('enable_curations', $searchQuery->toArray());
         $this->assertArrayNotHasKey('curation_tags', $searchQuery->toArray());
     }
+
+    public function testWithCollection(): void
+    {
+        $searchQuery = new SearchQuery(q: 'dune', queryBy: 'title');
+
+        $searchQueryWithCollectionAdapter = $searchQuery->withCollection('books');
+
+        $this->assertSame('books', $searchQueryWithCollectionAdapter->getCollection());
+        $this->assertSame($searchQuery->toArray(), $searchQueryWithCollectionAdapter->toArray());
+    }
 }

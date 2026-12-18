@@ -236,4 +236,12 @@ class SearchQuery implements SearchQueryInterface
     {
         return $this->sortBy;
     }
+
+    /**
+     * Attach the collection to search, for SearchInterface::multiSearch() and union().
+     */
+    public function withCollection(string $collection): SearchQueryWithCollectionAdapter
+    {
+        return new SearchQueryWithCollectionAdapter($this, $collection);
+    }
 }

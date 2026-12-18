@@ -3,11 +3,22 @@
 namespace Biblioverse\TypesenseBundle\Tests;
 
 use Biblioverse\TypesenseBundle\Mapper\Locator\MapperLocator;
+use Biblioverse\TypesenseBundle\Search\Hydrate\HydrateSearchResultInterface;
+use Biblioverse\TypesenseBundle\Search\Search;
 use Biblioverse\TypesenseBundle\Tests\Client\ServiceWithClient;
 use Biblioverse\TypesenseBundle\Tests\Entity\Product;
 
 class ContainerTest extends KernelTestCase
 {
+    public function testSearchServiceCanHydrate(): void
+    {
+        self::bootKernel();
+
+        $search = $this->get(Search::class);
+
+        $this->assertInstanceOf(HydrateSearchResultInterface::class, (new \ReflectionProperty(Search::class, 'hydrateSearchResult'))->getValue($search));
+    }
+
     public function testMapperLocatorExists(): void
     {
         $kernel = self::bootKernel();
