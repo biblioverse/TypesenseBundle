@@ -14,10 +14,7 @@ class SearchQueryTypesenseTest extends TestCase
 {
     use RealInstanceTrait;
 
-    /**
-     * @var string
-     */
-    private const COLLECTION = 'test_search_query';
+    private const string COLLECTION = 'test_search_query';
 
     private Collection $collection;
 

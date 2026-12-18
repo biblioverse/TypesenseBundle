@@ -26,4 +26,4 @@ Tests needing a real Typesense server use `Tests\RealInstanceTrait` (`TYPESENSE_
 ## Types and rector
 
 - PHPStan runs at the max level. Never loosen a type (`mixed`, plain `array`) to silence it; narrow untyped values from external code with a PHPDoc annotation (`/** @var array{items: list<array<string, mixed>>} $result */`) instead.
-- `rector.php` downgrades syntax to PHP 8.1 (`withDowngradeSets(php81: true)`): typed class constants and other newer syntax are rewritten. Keep the type as a PHPDoc hint (`/** @var string */`) when rector removes the native one, and run `just lint` before committing.
+- PHP 8.3 is the minimum version. `rector.php` downgrades newer syntax to PHP 8.3 (`withDowngradeSets(php83: true)`). Keep the type as a PHPDoc hint (`/** @var string */`) when rector removes the native one, and run `just lint` before committing.

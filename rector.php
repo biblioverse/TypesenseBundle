@@ -12,6 +12,6 @@ return RectorConfig::configure()
     ])
     ->withSkipPath('kernel/*')
     ->withSets([LevelSetList::UP_TO_PHP_81])
-    ->withDowngradeSets(php81: true)
+    ->withDowngradeSets(php83: true)
     ->withPreparedSets(deadCode: true, codeQuality: true, privatization: true, naming: true, doctrineCodeQuality: true, symfonyCodeQuality: true)
     ;
