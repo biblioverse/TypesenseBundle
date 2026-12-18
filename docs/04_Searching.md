@@ -76,6 +76,39 @@ use Biblioverse\TypesenseBundle\Query\SearchQuery;
 $query = new SearchQuery(q: 'my search', queryBy: 'name', filterBy: 'owner', sortBy: 'name:desc');
 ```
 
+Typesense 30 renamed some parameters. Use the one matching your server, the other one is ignored by Typesense:
+
+| Typesense 30+       | Before Typesense 30 |
+|---------------------|---------------------|
+| `curationTags`      | `overrideTags`      |
+| `enableCurations`   | `enableOverrides`   |
+
+Typesense 30 also adds `groupMaxCandidates`, `facetSampleSlope` and `validateFieldNames`.
+
+# Synonym and curation sets
+
+Since Typesense 30, synonyms and curation rules are top-level resources that can be shared between collections. They are available on the client (requires `typesense/typesense-php` 6):
+
+```php
+<?php
+use Biblioverse\TypesenseBundle\Client\ClientInterface;
+
+/** @var ClientInterface $client */
+$client->getSynonymSets()->upsert('books-synonyms', [
+    'items' => [['id' => 'scifi', 'synonyms' => ['sci-fi', 'science fiction']]],
+]);
+
+$client->getCurationSets()->upsert('books-curations', [
+    'items' => [[
+        'id' => 'pin-dune',
+        'rule' => ['query' => 'dune', 'match' => 'exact'],
+        'includes' => [['id' => '42', 'position' => 1]],
+    ]],
+]);
+```
+
+See the Typesense documentation on [synonyms](https://typesense.org/docs/30.2/api/synonyms.html) and [curation](https://typesense.org/docs/30.2/api/curation.html) to attach them to a collection.
+
 
 
 

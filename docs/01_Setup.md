@@ -4,6 +4,8 @@ To use the Bundle, you can use the following command:
 composer require "biblioverse/typesense-bundle"
 ```
 
+The bundle supports `typesense/typesense-php` 5 and 6. Typesense 30 features (curation and synonym sets, the `curationTags` and `enableCurations` search parameters) require `typesense/typesense-php` 6 and a Typesense 30 server.
+
 Note that as long as the repo is not ready, you will need to include the repository in your `composer.json`:
 
 ```json

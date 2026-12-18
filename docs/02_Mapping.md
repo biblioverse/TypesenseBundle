@@ -33,7 +33,7 @@ Limitation:
 
 # Types
 
-The type such as `string` or `string[]` are the same as the Typesense types. You can see the full list of types in the [Typesense documentation](https://typesense.org/docs/0.21.0/api/collections.html#schema-fields).
+The type such as `string` or `string[]` are the same as the Typesense types. You can see the full list of types in the [Typesense documentation](https://typesense.org/docs/30.2/api/collections.html#field-types).
 
 You can also use the following enum: `Biblioverse\TypesenseBundle\Type\DataTypeEnum`.
 
@@ -78,7 +78,7 @@ You can use the Typesense auto embedding fields to generate embeddings.
         url: "..."
 ```
 
-You can refer to the [Typesense](https://typesense.org/docs/27.1/api/vector-search.html#index-embeddings) documentation for the details of the configuration. 
+You can refer to the [Typesense](https://typesense.org/docs/30.2/api/vector-search.html#index-embeddings) documentation for the details of the configuration. 
 
 Here is an example for a local ollama embedding that would generate embeddings from the "summary" and "tags" fields, with the `nomic-embed-text` model.
 - Please note: `numDim` should be specified and corresponding to your model specifications
