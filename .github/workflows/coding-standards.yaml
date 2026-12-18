@@ -17,8 +17,8 @@ jobs:
     name: "conventional-commits"
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
-      - uses: webiny/action-conventional-commits@v1.3.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: webiny/action-conventional-commits@7f91b1595ca1951cdb671ddc9f07a49081ec5b69 # v1.4.2
   coding-standards:
     name: "coding-standards"
     runs-on: ubuntu-24.04
@@ -50,16 +50,16 @@ jobs:
           TYPESENSE_ENABLE_CORS: true
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v6"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
 
       - name: "Install PHP"
-        uses: "shivammathur/setup-php@v2"
+        uses: "shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a" # 2.41.0
         with:
           coverage: "xdebug"
           php-version: "${{ matrix.php-version }}"
 
       - name: "Install dependencies with Composer"
-        uses: "ramsey/composer-install@v3"
+        uses: "ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda" # 4.0.0
         with:
           dependency-versions: "${{ matrix.composer-versions }}"
       - name: "Run init-db"
@@ -90,7 +90,7 @@ jobs:
 
       - name: Get previous coverage from main
         if: matrix.composer-versions == 'highest' && matrix.php-version == '8.5' && github.event_name == 'pull_request'
-        uses: dawidd6/action-download-artifact@v12
+        uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
         continue-on-error: true
         with:
           workflow: coding-standards.yaml # this file
@@ -100,7 +100,7 @@ jobs:
 
       - name: Upload coverage
         if: matrix.composer-versions == 'highest' && matrix.php-version == '8.5'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           overwrite: true
           name: coverage-report
@@ -108,14 +108,14 @@ jobs:
 
       - name: Upload html-coverage
         if: matrix.composer-versions == 'highest' && matrix.php-version == '8.5'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           overwrite: true
           name: coverage-report-web
           path: tests/coverage/html-coverage/
 
       - name: Coverage Report as Comment (Clover)
-        uses: lucassabreu/comment-coverage-clover@main
+        uses: lucassabreu/comment-coverage-clover@92c9c9f0d9640bce558851c62295d99b13deacb3 # v0.17.5
         if: github.event_name == 'pull_request' && matrix.composer-versions == 'highest' && matrix.php-version == '8.5'
         with:
           file: tests/coverage/clover.xml
@@ -123,7 +123,7 @@ jobs:
 
       - name: Coverage as artifact
         if: matrix.composer-versions == 'highest' && matrix.php-version == '8.5'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           overwrite: true
           name: coverage-report
@@ -133,46 +133,40 @@ jobs:
     runs-on: "ubuntu-24.04"
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v6"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
       - name: Download Coverage Artifact
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: coverage-report
           path: tests/coverage/
 
-      - id: get-user
-        run: |
-          echo uid=$(id -u) >> $GITHUB_OUTPUT
-          echo gid=$(id -g) >> $GITHUB_OUTPUT
       - name: Generate doc
-        uses: addnab/docker-run-action@v3
-        with:
-          image: daux/daux.io
-          options: -w /build -v ${{ github.workspace }}:/build -e EXTERNAL_PERMISSION=${{ steps.get-user.outputs.uid }}:${{ steps.get-user.outputs.gid }}
-          run: |
+        run: |
+          docker run --rm -w /build -v "${{ github.workspace }}:/build" -e EXTERNAL_PERMISSION="$(id -u):$(id -g)" --entrypoint sh daux/daux.io -c '
+            set -e
             cp README.md docs/index.md
             daux generate --source=docs --destination=static
-            chown -R ${EXTERNAL_PERMISSION} static
+            chown -R "$EXTERNAL_PERMISSION" static
             rm -Rf docs/public && mkdir -p docs/public
             mv static/* docs/public/
             rm -Rf static
-            chown -R ${EXTERNAL_PERMISSION} docs/public
+            chown -R "$EXTERNAL_PERMISSION" docs/public'
       - name: Make code coverage badge (done as root)
-        uses: timkrase/phpunit-coverage-badge@v1.2.1
+        uses: timkrase/phpunit-coverage-badge@b2cec23f5564ebf1030a6aa5b1e0fcadc5674d79 # v1.2.1
         with:
           report: tests/coverage/clover.xml
           coverage_badge_path: docs/public/badge/coverage.svg
           push_badge: false
 
       - name: Docs as artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           overwrite: true
           name: docs-public
           path: docs/public/
 
       - name: Publish doc & badge
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         if: "${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}"
         with:
           publish_dir: ./docs/public
