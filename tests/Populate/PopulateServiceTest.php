@@ -138,7 +138,7 @@ class PopulateServiceTest extends TestCase
 
         $docs->expects($this->exactly(count($datas) / $batchSize))
             ->method('import')
-            ->with($this->isArrayBC())
+            ->with($this->isArray())
             ->willReturnCallback(function ($arg) use ($expected) {
                 /** @var int $index */
                 static $index = 0;
@@ -241,14 +241,5 @@ class PopulateServiceTest extends TestCase
         }
 
         return new PopulateService($client, $batchSize);
-    }
-
-    public function isArrayBC(): mixed
-    {
-        if (method_exists(TestCase::class, 'isArray')) {
-            return TestCase::isArray();
-        }
-
-        return $this->isType('array');
     }
 }
