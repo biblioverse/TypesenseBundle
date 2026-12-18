@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(EntityMapperGenerator::class)]
 class EntityMapperGeneratorTest extends TestCase
 {
-    private const DEFAULT_MAPPING = [
+    private const array DEFAULT_MAPPING = [
         'metadata' => [],
         'token_separators' => [],
         'default_sorting_field' => null,

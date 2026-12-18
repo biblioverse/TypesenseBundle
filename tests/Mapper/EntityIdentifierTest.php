@@ -28,6 +28,7 @@ class EntityIdentifierTest extends KernelTestCase
         $this->assertSame(['id' => (string) $product->id], $entityIdentifier->getIdentifiersValue($product));
     }
 
+    #[\Override]
     public function tearDown(): void
     {
         $entityManager = $this->get(EntityManagerInterface::class);

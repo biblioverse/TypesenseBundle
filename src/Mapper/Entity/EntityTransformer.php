@@ -14,12 +14,12 @@ use Biblioverse\TypesenseBundle\Mapper\MappingGeneratorInterface;
  *
  * @implements EntityTransformerInterface<T>
  */
-final class EntityTransformer implements EntityTransformerInterface
+final readonly class EntityTransformer implements EntityTransformerInterface
 {
     public function __construct(
-        private readonly MappingGeneratorInterface $mappingGenerator,
-        private readonly ValueConverterInterface $valueConverter = new ValueConverter(),
-        private readonly ValueExtractorInterface $valueExtractor = new ValueExtractor(),
+        private MappingGeneratorInterface $mappingGenerator,
+        private ValueConverterInterface $valueConverter = new ValueConverter(),
+        private ValueExtractorInterface $valueExtractor = new ValueExtractor(),
     ) {
     }
 

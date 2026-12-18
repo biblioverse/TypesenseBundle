@@ -139,10 +139,10 @@ class MapperLocatorTest extends Biblioverse\TypesenseBundle\Tests\KernelTestCase
      */
     public function getServiceCollection(array $services): ServiceCollectionInterface
     {
-        return new class($services) implements ServiceCollectionInterface {
+        return new readonly class($services) implements ServiceCollectionInterface {
             public function __construct(
                 /** @var array<string,T> $services */
-                private readonly array $services,
+                private array $services,
             ) {
             }
 

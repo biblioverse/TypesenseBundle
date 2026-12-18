@@ -31,8 +31,8 @@ class IndexCollectionSubscriberTest extends TestCase
             $callable($populateService);
         }
         $mapperLocator = $this->createStub(MapperLocatorInterface::class);
-        $mapperLocator->method('getEntityTransformers')->willReturn(['mapper' => new class(supportsEntity: $supportsEntity) implements EntityTransformerInterface {
-            public function __construct(private readonly bool $supportsEntity = true)
+        $mapperLocator->method('getEntityTransformers')->willReturn(['mapper' => new readonly class(supportsEntity: $supportsEntity) implements EntityTransformerInterface {
+            public function __construct(private bool $supportsEntity = true)
             {
             }
 
