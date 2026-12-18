@@ -2,6 +2,26 @@
 ## [Unreleased]
 
 
+<a name="v0.2.0"></a>
+## [v0.2.0](https://github.com/biblioverse/TypesenseBundle/compare/v0.1.0...v0.2.0)
+
+### Feat
+
+* require PHP 8.3
+* **client:** expose Typesense 30 synonym and curation sets
+* **deps:** support typesense-php 6 and Typesense 30
+* **query:** add Typesense 30 search parameters
+
+### BREAKING CHANGE
+
+
+PHP 8.3 is now the minimum version
+
+getSynonymSets and getCurationSets added to ClientInterface
+
+typesense-php 5 is now the minimum version, 4.9 sends requests with a body without a stream factory and fails
+
+
 <a name="v0.1.0"></a>
 ## [v0.1.0](https://github.com/biblioverse/TypesenseBundle/compare/v0.0.9...v0.1.0)
 
