@@ -13,7 +13,7 @@ class ClientSetsTest extends TestCase
 {
     use RealInstanceTrait;
 
-    private const NAME = 'test-client-sets';
+    private const string NAME = 'test-client-sets';
 
     private ClientInterface $client;
 
