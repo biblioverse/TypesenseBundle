@@ -14,13 +14,13 @@ use Biblioverse\TypesenseBundle\Type\DataTypeEnum;
  *
  * @phpstan-type MappingConfiguration array{metadata: array<string, mixed>, fields: array<int, FieldMappingArray>, token_separators: list<string>, symbols_to_index: list<string>, default_sorting_field: string|null }
  */
-final class EntityMapperGenerator implements MappingGeneratorInterface
+final readonly class EntityMapperGenerator implements MappingGeneratorInterface
 {
     /**
      * @param MappingConfiguration $mappingConfig
      */
     public function __construct(
-        private readonly array $mappingConfig,
+        private array $mappingConfig,
     ) {
     }
 

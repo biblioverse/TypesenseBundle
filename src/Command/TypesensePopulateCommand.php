@@ -23,7 +23,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 )]
 final class TypesensePopulateCommand extends Command
 {
-    private const NB_RETRY = 10;
+    private const int NB_RETRY = 10;
 
     public function __construct(
         private readonly PopulateService $populateService,

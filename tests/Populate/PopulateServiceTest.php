@@ -159,9 +159,9 @@ class PopulateServiceTest extends TestCase
                 ->willReturn($collection);
         }, $batchSize);
 
-        $dataGenerator = new class($datas) implements DataGeneratorInterface {
+        $dataGenerator = new readonly class($datas) implements DataGeneratorInterface {
             /** @param array<string, mixed>[] $datas */
-            public function __construct(private readonly array $datas)
+            public function __construct(private array $datas)
             {
             }
 

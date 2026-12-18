@@ -11,7 +11,7 @@ class SearchQueryTest extends TestCase
 {
     public function testTypesense30Parameters(): void
     {
-        $query = new SearchQuery(
+        $searchQuery = new SearchQuery(
             q: '*',
             queryBy: 'title',
             enableCurations: false,
@@ -29,16 +29,16 @@ class SearchQueryTest extends TestCase
             'q' => '*',
             'query_by' => 'title',
             'validate_field_names' => false,
-        ], $query->toArray());
+        ], $searchQuery->toArray());
     }
 
     public function testPreTypesense30ParametersAreStillSent(): void
     {
-        $query = new SearchQuery(q: '*', queryBy: 'title', enableOverrides: false, overrideTags: 'promo');
+        $searchQuery = new SearchQuery(q: '*', queryBy: 'title', enableOverrides: false, overrideTags: 'promo');
 
-        $this->assertFalse($query->getParameter('enable_overrides'));
-        $this->assertSame('promo', $query->getParameter('override_tags'));
-        $this->assertArrayNotHasKey('enable_curations', $query->toArray());
-        $this->assertArrayNotHasKey('curation_tags', $query->toArray());
+        $this->assertFalse($searchQuery->getParameter('enable_overrides'));
+        $this->assertSame('promo', $searchQuery->getParameter('override_tags'));
+        $this->assertArrayNotHasKey('enable_curations', $searchQuery->toArray());
+        $this->assertArrayNotHasKey('curation_tags', $searchQuery->toArray());
     }
 }

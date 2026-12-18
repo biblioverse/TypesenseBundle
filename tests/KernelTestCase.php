@@ -11,6 +11,7 @@ class KernelTestCase extends BaseKernelTestCase
     /**
      * @return class-string<KernelInterface>
      */
+    #[\Override]
     protected static function getKernelClass(): string
     {
         return TestKernel::class;
@@ -19,6 +20,7 @@ class KernelTestCase extends BaseKernelTestCase
     /**
      * @param array{'bundles'?: class-string<BundleInterface>, 'configs'?: array<string|int,string>, 'environment'?: string, 'debug'?:bool} $options
      */
+    #[\Override]
     protected static function createKernel(array $options = []): KernelInterface
     {
         static::$class ??= static::getKernelClass();

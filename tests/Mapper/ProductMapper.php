@@ -35,11 +35,13 @@ class ProductMapper extends AbstractEntityDataGenerator implements StandaloneCol
         ;
     }
 
+    #[\Override]
     public function getData(): \Generator
     {
         yield [];
     }
 
+    #[\Override]
     public function getDataCount(): ?int
     {
         return 0;

@@ -10,7 +10,7 @@ use Symfony\Component\DependencyInjection\Argument\ServiceLocator;
 use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
 use Symfony\Contracts\Service\ServiceCollectionInterface;
 
-final class MapperLocator implements MapperLocatorInterface
+final readonly class MapperLocator implements MapperLocatorInterface
 {
     /**
      * @param ServiceCollectionInterface<CollectionManagerInterface|object>  $collectionManagers
@@ -20,11 +20,11 @@ final class MapperLocator implements MapperLocatorInterface
      * @param array<class-string, string[]>                                  $entityMapping      index is the entity class name, values are the mapper names for this entity
      */
     public function __construct(
-        private readonly ServiceLocator|ServiceCollectionInterface $collectionManagers,
-        private readonly ServiceLocator|ServiceCollectionInterface $dataGenerators,
-        private readonly ServiceLocator|ServiceCollectionInterface $mappingGenerators,
-        private readonly ServiceLocator|ServiceCollectionInterface $entityTransformers,
-        private readonly array $entityMapping,
+        private ServiceLocator|ServiceCollectionInterface $collectionManagers,
+        private ServiceLocator|ServiceCollectionInterface $dataGenerators,
+        private ServiceLocator|ServiceCollectionInterface $mappingGenerators,
+        private ServiceLocator|ServiceCollectionInterface $entityTransformers,
+        private array $entityMapping,
     ) {
     }
 

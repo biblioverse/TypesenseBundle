@@ -55,8 +55,8 @@ class EntityDataGeneratorTest extends TestCase
         /**
          * @var EntityTransformer<T> $entityTransformer
          */
-        $entityTransformer = new EntityTransformer(new class($mapping) implements MappingGeneratorInterface {
-            public function __construct(private readonly Mapping $mapping)
+        $entityTransformer = new EntityTransformer(new readonly class($mapping) implements MappingGeneratorInterface {
+            public function __construct(private Mapping $mapping)
             {
             }
 

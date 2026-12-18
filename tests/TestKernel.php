@@ -30,6 +30,7 @@ class TestKernel extends Kernel
         parent::__construct($environment, $debug);
     }
 
+    #[\Override]
     public function boot(): void
     {
         if (!$this->booted) {
@@ -73,21 +74,25 @@ class TestKernel extends Kernel
         }
     }
 
+    #[\Override]
     public function getCacheDir(): string
     {
         return $this->getProjectDir().'/cache';
     }
 
+    #[\Override]
     public function getLogDir(): string
     {
         return $this->getProjectDir().'/logs';
     }
 
+    #[\Override]
     public function getProjectDir(): string
     {
         return __DIR__.'/kernel';
     }
 
+    #[\Override]
     public function shutdown(): void
     {
         parent::shutdown();
