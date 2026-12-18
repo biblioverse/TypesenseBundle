@@ -9,11 +9,6 @@ use Biblioverse\TypesenseBundle\Tests\KernelTestCase;
 
 class HydrateSearchResultTest extends KernelTestCase
 {
-    protected function setUp(): void
-    {
-        parent::setUp();
-    }
-
     public function testHydrateWithIdIndexes(): void
     {
         $searchResults = new SearchResults(['hits' => [
