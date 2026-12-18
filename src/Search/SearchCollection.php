@@ -2,7 +2,10 @@
 
 namespace Biblioverse\TypesenseBundle\Search;
 
+use Biblioverse\TypesenseBundle\Query\MultiSearchQuery;
 use Biblioverse\TypesenseBundle\Query\SearchQuery;
+use Biblioverse\TypesenseBundle\Query\SearchQueryInterface;
+use Biblioverse\TypesenseBundle\Query\SearchQueryWithCollectionAdapter;
 use Biblioverse\TypesenseBundle\Search\Hydrate\HydrateSearchResultInterface;
 use Biblioverse\TypesenseBundle\Search\Results\SearchResults;
 use Biblioverse\TypesenseBundle\Search\Results\SearchResultsHydrated;
@@ -36,5 +39,33 @@ class SearchCollection implements SearchCollectionInterface
         $searchResults = $this->search->search($this->collectionName, $searchQuery);
 
         return $this->hydrateSearchResult->hydrate($this->entityClass, $searchResults);
+    }
+
+    /**
+     * @param SearchQueryInterface[] $searchQueries
+     *
+     * @return list<SearchResultsHydrated<T>>
+     */
+    public function multiSearch(array $searchQueries): array
+    {
+        return array_map(
+            fn (SearchResults $searchResults): SearchResultsHydrated => $this->hydrateSearchResult->hydrate($this->entityClass, $searchResults),
+            $this->multiSearchRaw($searchQueries),
+        );
+    }
+
+    /**
+     * @param SearchQueryInterface[] $searchQueries
+     *
+     * @return list<SearchResults>
+     */
+    public function multiSearchRaw(array $searchQueries): array
+    {
+        $multiSearchQuery = MultiSearchQuery::create();
+        foreach ($searchQueries as $searchQuery) {
+            $multiSearchQuery = $multiSearchQuery->add(new SearchQueryWithCollectionAdapter($searchQuery, $this->collectionName));
+        }
+
+        return $this->search->multiSearchRaw($multiSearchQuery);
     }
 }

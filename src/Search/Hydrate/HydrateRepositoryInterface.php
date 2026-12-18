@@ -12,7 +12,7 @@ use Doctrine\Common\Collections\Collection;
 interface HydrateRepositoryInterface
 {
     /**
-     * @param int[] $ids
+     * @param list<int|string> $ids Primary keys, as integers for integer keys
      *
      * @return Collection<int, T>
      */

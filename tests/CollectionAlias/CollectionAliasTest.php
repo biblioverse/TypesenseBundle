@@ -3,6 +3,7 @@
 namespace Biblioverse\TypesenseBundle\Tests\CollectionAlias;
 
 use Biblioverse\TypesenseBundle\Client\ClientInterface;
+use Biblioverse\TypesenseBundle\CollectionAlias\AliasException;
 use Biblioverse\TypesenseBundle\CollectionAlias\CollectionAlias;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
@@ -24,6 +25,26 @@ class CollectionAliasTest extends TestCase
 
         // Date is injected
         $this->assertStringStartsWith('pre-books-suffix-'.date('Y'), $collectionAlias->getName('books'));
+
+        // Revert works
+        $this->assertSame('books', $collectionAlias->revertName('pre-books-suffix-'.date('Y-m-d-H-i-s')));
+    }
+
+    public function testRevertNameWithTheDefaultTemplate(): void
+    {
+        $collectionAlias = new CollectionAlias($this->createStub(ClientInterface::class));
+
+        $this->assertSame('books', $collectionAlias->revertName($collectionAlias->getName('books')));
+        $this->assertSame('books', $collectionAlias->revertName('books'));
+    }
+
+    public function testRevertNameRejectsANameOutsideTheTemplate(): void
+    {
+        $collectionAlias = new CollectionAlias($this->createStub(ClientInterface::class), 'pre-%s-suffix');
+
+        $this->expectException(AliasException::class);
+
+        $collectionAlias->revertName('books-2026-01-01-10-00-00');
     }
 
     public function testSwitch(): void
