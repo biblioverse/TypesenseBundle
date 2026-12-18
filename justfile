@@ -55,7 +55,16 @@ phpunit-open-report:
     #!/usr/bin/bash
     {{ os_open }} {{invocation_directory()}}/tests/coverage/html-coverage/index.html
 changelog:
-    #!/usr/bin/bash
-    rm -f changelog.yml
-    [ "$(command -v git-chglog)" != '' ] || go install github.com/git-chglog/git-chglog/cmd/git-chglog@latestsh
-    git-chglog > CHANGELOG.md
+    #!/usr/bin/env bash
+    set -euo pipefail
+    go run github.com/git-chglog/git-chglog/cmd/git-chglog@latest > CHANGELOG.md
+
+release version:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if ! git diff --quiet || ! git diff --cached --quiet; then echo "Commit or stash your changes first" >&2; exit 1; fi
+    git tag -a {{version}} -m {{version}}
+    go run github.com/git-chglog/git-chglog/cmd/git-chglog@latest > CHANGELOG.md
+    git commit -m "chore: Release {{version}}" CHANGELOG.md
+    git tag -f -a {{version}} -m {{version}}
+    echo "Ready, publish with: git push origin main {{version}}"
