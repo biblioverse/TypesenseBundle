@@ -7,6 +7,7 @@ use Typesense\Analytics;
 use Typesense\Client;
 use Typesense\Collection;
 use Typesense\Collections;
+use Typesense\CurationSets;
 use Typesense\Debug;
 use Typesense\Health;
 use Typesense\Keys;
@@ -14,6 +15,7 @@ use Typesense\Metrics;
 use Typesense\MultiSearch;
 use Typesense\Operations;
 use Typesense\Presets;
+use Typesense\SynonymSets;
 
 class ClientAdapter implements ClientInterface
 {
@@ -75,6 +77,27 @@ class ClientAdapter implements ClientInterface
     public function getAnalytics(): Analytics
     {
         return $this->client->getAnalytics();
+    }
+
+    public function getSynonymSets(): SynonymSets
+    {
+        $this->assertClientSupports('getSynonymSets');
+
+        return $this->client->getSynonymSets();
+    }
+
+    public function getCurationSets(): CurationSets
+    {
+        $this->assertClientSupports('getCurationSets');
+
+        return $this->client->getCurationSets();
+    }
+
+    private function assertClientSupports(string $method): void
+    {
+        if (!method_exists($this->client, $method)) {
+            throw new \LogicException(sprintf('%s() requires typesense/typesense-php 6 or later.', $method));
+        }
     }
 
     public function getCollection(string $name): Collection

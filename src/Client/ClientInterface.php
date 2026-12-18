@@ -8,6 +8,7 @@ use Typesense\Aliases;
 use Typesense\Analytics;
 use Typesense\Collection;
 use Typesense\Collections;
+use Typesense\CurationSets;
 use Typesense\Debug;
 use Typesense\Health;
 use Typesense\Keys;
@@ -15,6 +16,7 @@ use Typesense\Metrics;
 use Typesense\MultiSearch;
 use Typesense\Operations;
 use Typesense\Presets;
+use Typesense\SynonymSets;
 
 interface ClientInterface
 {
@@ -39,4 +41,14 @@ interface ClientInterface
     public function getPresets(): Presets;
 
     public function getAnalytics(): Analytics;
+
+    /**
+     * Requires typesense/typesense-php 6 and Typesense 30.
+     */
+    public function getSynonymSets(): SynonymSets;
+
+    /**
+     * Requires typesense/typesense-php 6 and Typesense 30.
+     */
+    public function getCurationSets(): CurationSets;
 }
