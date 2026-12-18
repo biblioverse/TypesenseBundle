@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Biblioverse\TypesenseBundle\Tests\Query;
 
+use Biblioverse\TypesenseBundle\Client\ClientInterface;
 use Biblioverse\TypesenseBundle\Query\SearchQuery;
 use Biblioverse\TypesenseBundle\Tests\RealInstanceTrait;
 use PHPUnit\Framework\TestCase;
@@ -16,25 +17,25 @@ class SearchQueryTypesenseTest extends TestCase
 
     private const string COLLECTION = 'test_search_query';
 
+    private ClientInterface $client;
+
     private Collection $collection;
 
     protected function setUp(): void
     {
-        $client = $this->getClientOrSkip();
-        $this->collection = $client->getCollection(self::COLLECTION);
-        if ($this->collection->exists() === true) {
-            $this->collection->delete();
-        }
-        $client->getCollections()->create([
+        $this->client = $this->getClientOrSkip();
+        $this->deleteCollectionIfExists($this->client, self::COLLECTION);
+        $this->client->getCollections()->create([
             'name' => self::COLLECTION,
             'fields' => [['name' => 'title', 'type' => 'string']],
         ]);
+        $this->collection = $this->client->getCollection(self::COLLECTION);
     }
 
     protected function tearDown(): void
     {
-        if (isset($this->collection) && $this->collection->exists() === true) {
-            $this->collection->delete();
+        if (isset($this->client)) {
+            $this->deleteCollectionIfExists($this->client, self::COLLECTION);
         }
     }
 

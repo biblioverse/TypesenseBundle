@@ -6,6 +6,7 @@ use Biblioverse\TypesenseBundle\Client\ClientInterface;
 use Biblioverse\TypesenseBundle\Client\ClientSingletonFactory;
 use Http\Discovery\Psr18ClientDiscovery;
 use Typesense\Exceptions\ConfigError;
+use Typesense\Exceptions\ObjectNotFound;
 
 trait RealInstanceTrait
 {
@@ -38,5 +39,13 @@ trait RealInstanceTrait
         }
 
         return $client;
+    }
+
+    protected function deleteCollectionIfExists(ClientInterface $client, string $name): void
+    {
+        try {
+            $client->getCollection($name)->delete();
+        } catch (ObjectNotFound) {
+        }
     }
 }
