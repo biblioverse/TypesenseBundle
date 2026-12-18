@@ -85,10 +85,10 @@ class EntityDataGeneratorTest extends TestCase
 
         $classMetadata = $this->createStub(ClassMetadata::class);
         $classMetadata->method('getIdentifier')->willReturn($identifiers);
-        $entityManager->method('getClassMetadata')->with($entityClass)->willReturn($classMetadata);
+        $entityManager->method('getClassMetadata')->willReturnMap([[$entityClass, $classMetadata]]);
 
         $repository = $this->createStub(EntityRepository::class);
-        $entityManager->method('getRepository')->with($entityClass)->willReturn($repository);
+        $entityManager->method('getRepository')->willReturnMap([[$entityClass, $repository]]);
         $queryBuilder = $this->createStub(QueryBuilder::class);
         $queryBuilder->method('select')->willReturnSelf();
 
@@ -96,7 +96,7 @@ class EntityDataGeneratorTest extends TestCase
 
         $dataQuery->method('toIterable')->willReturnCallback(fn () => new \ArrayIterator($mockData));
         $dataQuery->method('getSingleScalarResult')->willReturn(count($mockData));
-        $repository->method('createQueryBuilder')->with('entity')->willReturn($queryBuilder);
+        $repository->method('createQueryBuilder')->willReturnMap([['entity', null, $queryBuilder]]);
         $queryBuilder->method('getQuery')->willReturn($dataQuery);
 
         return $entityManager;
