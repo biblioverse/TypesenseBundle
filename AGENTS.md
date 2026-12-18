@@ -14,16 +14,40 @@ Tests needing a real Typesense server use `Tests\RealInstanceTrait` (`TYPESENSE_
 ## Commits and breaking changes
 
 - Conventional commits: `type(scope): subject`. Only `feat` and `fix` appear in `CHANGELOG.md`, which `git-chglog` generates (`.chglog/`).
-- Any backward-incompatible change (public method signature, new method on an interface, removed option, raised minimum version) must have a `BREAKING CHANGE: <what changed>` footer in the commit body, so it is listed in the changelog:
+- Any backward-incompatible change (public method signature, new method on an interface, removed option, raised minimum version of PHP or of a runtime dependency such as `typesense/typesense-php`) must have a `BREAKING CHANGE: <what changed>` footer in the commit body, so it is listed in the changelog:
 
   ```
   feat(client): expose Typesense 30 synonym and curation sets
 
   BREAKING CHANGE: getSynonymSets and getCurationSets added to ClientInterface
   ```
+- Use `feat` (or `fix`) for a commit carrying a breaking change, even for a dependency bump, otherwise git-chglog drops it from the changelog.
 - `SearchQuery` constructor arguments are documented as named-only, so inserting a new argument is not a breaking change.
 
 ## Types and rector
 
 - PHPStan runs at the max level. Never loosen a type (`mixed`, plain `array`) to silence it; narrow untyped values from external code with a PHPDoc annotation (`/** @var array{items: list<array<string, mixed>>} $result */`) instead.
 - PHP 8.3 is the minimum version. `rector.php` downgrades newer syntax to PHP 8.3 (`withDowngradeSets(php83: true)`). Keep the type as a PHPDoc hint (`/** @var string */`) when rector removes the native one, and run `just lint` before committing.
+
+## Upgrading the minimum PHP version
+
+Keep these in sync, in one `feat` commit with a `BREAKING CHANGE` footer:
+
+1. `composer.json`: `"php": ">=8.x"`.
+2. `.github/workflows/coding-standards.yaml`: drop the old versions from the matrix and move the `lowest` job to the new minimum.
+3. `rector.php`: `withDowngradeSets(php8x: true)` to the new minimum. Check that the lowest allowed `rector/rector` supports that argument and raise its constraint if not.
+
+Then, in a separate `chore(rector)` commit, raise `LevelSetList::UP_TO_PHP_8x` to the same version and apply it with `just rector`. Review the `src/` changes: `readonly` or typed constants on non-final classes break subclasses and need a `BREAKING CHANGE` footer.
+
+## Checking lowest and highest dependencies
+
+CI runs the suite with the highest and the lowest (`--prefer-lowest`) dependencies, and the lowest job also runs the rector dry-run. Before pushing a change to `composer.json` or `rector.php`, run both locally:
+
+```
+composer update --prefer-lowest --prefer-stable
+composer init-db && composer test-rector && composer phpunit
+composer update
+just tests
+```
+
+Older rector versions may suggest changes the latest one does not (e.g. `#[\Override]`); apply them so both dry-runs pass.
